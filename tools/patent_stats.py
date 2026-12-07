@@ -28,8 +28,9 @@ LI_SUB = [  # (子类, 关键词)，按顺序匹配，先中先得
     ("模组-堆叠/成组", ["堆叠", "成组", "挤压", "拼装", "捆扎", "钢带", "打包带"]),
     ("模组-极耳/汇流排/焊接", ["极耳", "汇流排", "母排", "CCS", "载流片", "连接条", "busbar", "极柱", "Busbar"]),
     ("PACK/入箱/集装箱", ["PACK", "pack", "电池包", "入箱", "箱体", "集装箱", "储能"]),
-    ("电芯检测/处理", ["OCV", "测厚", "电芯检测", "分选", "分档", "贴胶", "电芯"]),
-    ("模组-其他", ["模组", "电池模块", "锂电", "锂离子", "电池单元"]),
+    ("电芯检测/处理", ["OCV", "测厚", "电芯检测", "分选", "分档", "贴胶"]),
+    ("模组-其他", ["模组", "电池模块", "电池单元"]),
+    ("电芯/锂电-其他", ["电芯", "锂电", "锂离子"]),
 ]
 PV = ["光伏", "太阳能", "硅片", "电池片", "串焊", "焊带", "组件", "层压", "单晶", "晶棒", "丝网", "印刷",
       "汇流条", "汇流带", "排版", "敷设", "坩埚", "籽晶", "插片", "制绒", "扩散", "镀膜", "烧结", "栅线",
@@ -45,24 +46,53 @@ COLS = {
     "filing": ["filing/creation date", "申请日"],
     "pub": ["publication date", "公开日", "公开（公告）日", "公开(公告)日"],
     "grant": ["grant date", "授权日", "授权公告日"],
+    "appno": ["申请号", "application number", "application_number"],
+    "ipc": ["ipc主分类号", "主分类号", "ipc主分类", "ipc分类号", "ipc", "分类号", "ipc分类"],
+    "legal": ["法律状态", "当前法律状态", "简单法律状态", "legal status"],
 }
 
 
-def read_csv(path):
-    raw = open(path, encoding="utf-8-sig", errors="replace").read()
-    lines = raw.splitlines()
+def _table(path):
+    """返回 (表头列表, 行字典迭代器)。支持 .csv（utf-8/gbk）和 .xlsx。"""
+    if path.lower().endswith(".xlsx"):
+        import openpyxl
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        it = ws.iter_rows(values_only=True)
+        hdr = None
+        for row in it:  # 跳过表头之前的说明行
+            cells = [str(c).strip() if c is not None else "" for c in row]
+            if any(x in cells for x in ("公开号", "公开（公告）号", "公开(公告)号", "申请号", "id", "名称", "标题")):
+                hdr = cells; break
+        if hdr is None:
+            sys.exit(f"{path}: 没找到表头行")
+        rows = ({hdr[i]: ("" if v is None else str(v)) for i, v in enumerate(r) if i < len(hdr)} for r in it)
+        return hdr, rows
+    if path.lower().endswith(".xls"):
+        sys.exit(f"{path}: 旧版 .xls 请另存为 .xlsx 或 .csv 再运行")
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "gb18030"):
+        try:
+            text = raw.decode(enc); break
+        except UnicodeDecodeError:
+            continue
+    lines = text.splitlines()
     if lines and lines[0].lower().startswith("search url"):
         lines = lines[1:]
     rd = csv.DictReader(io.StringIO("\n".join(lines)))
-    hdr = {h.strip().lower(): h for h in (rd.fieldnames or [])}
+    return rd.fieldnames or [], rd
+
+
+def read_csv(path):
+    fields, rd = _table(path)
+    hdr = {h.strip().lower(): h for h in fields if h}
     m = {}
     for k, cands in COLS.items():
         for c in cands:
             if c.lower() in hdr:
                 m[k] = hdr[c.lower()]
                 break
-    if "id" not in m or "title" not in m:
-        sys.exit(f"{path}: 找不到公开号/标题列，表头为 {rd.fieldnames}")
+    if ("id" not in m and "appno" not in m) or "title" not in m:
+        sys.exit(f"{path}: 找不到公开号/申请号/标题列，表头为 {fields}")
     for row in rd:
         yield {k: (row.get(v) or "").strip() for k, v in m.items()}
 
@@ -82,8 +112,26 @@ def kind_of(cc, kind):
     return {"A": "发明申请", "B": "发明授权", "U": "实用新型", "S": "外观设计"}.get(k, "其他")
 
 
-def classify(title):
+def li_sub(title):
+    for sub, kws in LI_SUB:
+        if any(w in title for w in kws):
+            return sub
+    return "锂电-其他"
+
+
+def classify(title, ipc=""):
     t = title
+    ipc = ipc.upper().replace(" ", "")
+    # IPC 优先：H01M=电池；H01L31/H02S/C30B=光伏；H01L21、H01L23=半导体
+    if ipc:
+        if any(w in t for w in PV_STRONG):
+            return "光伏", ""
+        if ipc.startswith("H01M"):
+            return "锂电", li_sub(t)
+        if ipc.startswith(("H02S", "H01L31", "C30B", "H10F")):
+            return "光伏", ""
+        if ipc.startswith(("H01L21", "H01L23", "H01L24")):
+            return "半导体", ""
     if any(w in t for w in SEMI):
         return "半导体", ""
     if any(w in t for w in PV_STRONG):
@@ -113,9 +161,22 @@ def main():
     docs = {}
     for p in a.csv:
         for r in read_csv(p):
-            pid, base, kind = norm_id(r["id"])
-            docs[pid] = dict(r, pid=pid, base=base, kind=kind)
-    # 合并为"件"：同一申请号基（CNxxxxxxxxx）的 A/B 合并，B 优先
+            pid, base, kind = norm_id(r.get("id", "") or r.get("appno", ""))
+            app = re.sub(r"[^0-9X]", "", (r.get("appno") or "").upper())
+            if app:
+                base = "CN" + app  # 有申请号时按申请号合并，最可靠
+            docs[pid + "|" + base] = dict(r, pid=pid, base=base, kind=kind, app=app)
+    # 同一专利可能同时出现在"按申请号"(CNIPA) 和"按公开号"(Google) 两种来源里：建立公开号→申请号别名
+    alias = {}
+    for d in docs.values():
+        if d.get("app"):
+            _, pbase, _ = norm_id(d.get("id", ""))
+            if pbase:
+                alias[pbase] = d["base"]
+    for d in docs.values():
+        if not d.get("app") and d["base"] in alias:
+            d["base"] = alias[d["base"]]
+    # 合并为"件"：同一申请的 A/B 合并，B 优先
     fam = {}
     for d in docs.values():
         f = fam.setdefault(d["base"], {"docs": []})
@@ -126,18 +187,26 @@ def main():
         best = next((d for d in ds if d["kind"].startswith("B")), ds[-1])
         cc = base[:2]
         kinds = {d["kind"][:1] for d in ds}
+        app = best.get("app", "")
+        if app and not kinds - {""}:
+            # 没有文献种类码时，用申请号判断类型：新号第5位、旧号第3位 1=发明 2=实用新型 3=外观
+            code = app[4] if len(app) >= 12 else (app[2] if len(app) >= 8 else "")
+            kinds = {{"1": "A", "2": "U", "3": "S"}.get(code, "")}
+            if code == "1" and best.get("grant"):
+                kinds.add("B")
         if cc == "CN" and "B" in kinds:
             typ = "发明授权"
         elif cc == "CN" and "A" in kinds:
             typ = "发明申请(未授权/审中/驳回)"
         else:
-            typ = kind_of(cc, best["kind"])
-        cat, sub = classify(best["title"])
+            typ = kind_of(cc, (best["kind"] or "".join(sorted(kinds))))
+        cat, sub = classify(best["title"], best.get("ipc", ""))
         date = best.get("priority") or best.get("filing") or ""
         rows.append({
-            "件号": base, "公开号": "/".join(d["pid"] for d in ds), "类型": typ,
+            "件号": base, "公开号": "/".join(dict.fromkeys(d["pid"] for d in ds)), "类型": typ,
             "标题": best["title"], "申请人": best.get("assignee", ""), "优先权/申请日": date,
             "年份": date[:4], "领域": cat, "锂电子类": sub,
+            "IPC": best.get("ipc", ""), "法律状态": best.get("legal", ""),
         })
     rows.sort(key=lambda r: (r["优先权/申请日"], r["件号"]))
 
