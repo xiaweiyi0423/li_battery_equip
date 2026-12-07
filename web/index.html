@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奥特维锂电研究报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: a research report for colleagues, conclusion first, dense but calm
+   IDEA a precision instrument's readout: one long time scale of the lithium business, figures read off it
+   PICTURE 2016–2026H1 lithium revenue columns with phase bands and gross margin readings under each year
+   COLOUR aluminium ground, black ink, one orange pointer for Autowell / latest figure, graphite support
+   TYPE Geist for figures + Noto Sans SC for text
+   LAYOUT laptop: title and verdict across the top, chart full width, key readouts in a row; phone: title, chart, readouts, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#ececee);--mute:light-dark(#4d5157,#a3a7ad);--rule:light-dark(#c9cbcf,#33363b);--acc:#ff4f00;--acc2:light-dark(#d94300,#ff7a3d);--g:light-dark(#3a3d42,#8d939b);--soft:light-dark(#d7d9dc,#2a2d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","Geist",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(30px,4.4vw,48px)/1.1 "Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:700 clamp(22px,2.6vw,30px)/1.2 "Noto Sans SC",sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;max-width:78ch}
+.meta{color:var(--mute);font-size:14px}
+.num{font-family:"Geist",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;background:var(--ink);padding:0 max(5vw,16px)}
+nav.scroll a{flex:none;color:var(--bg);text-decoration:none;padding:12px 12px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--acc);color:#111;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.read div{background:var(--panel);padding:14px 16px}
+.read b{display:block;font:600 clamp(26px,3vw,34px)/1.1 "Geist",sans-serif;font-variant-numeric:tabular-nums}
+.read span{color:var(--mute);font-size:14px}
+.read .on b{color:var(--acc2)}
+.fig{position:relative;min-height:380px;margin-top:20px;background:var(--panel);border:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Geist","Noto Sans SC",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px;margin-top:8px}
+.verdict div{border-top:3px solid var(--ink);padding-top:10px}
+.verdict div.k{border-top-color:var(--acc)}
+.verdict h3{margin:0 0 6px;font-size:17px}
+.verdict p{font-size:15px;margin:0}
+section.band:nth-of-type(even){background:var(--panel)}
+section.band:nth-of-type(even) .read div,section.band:nth-of-type(even) .fig{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right}
+tr.me td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:28px}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:20px;background:var(--g)}
+.bar.me i{background:var(--acc)}
+.bar em{font-style:normal;text-align:right;font-family:"Geist";font-variant-numeric:tabular-nums}
+.stk{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.stk div{display:flex;height:26px}
+.stk span{display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Geist";font-size:13px;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border:1px solid var(--rule);border-radius:3px;color:var(--mute);white-space:nowrap}
+.tag.f{border-color:var(--g);color:var(--ink)}
+.tag.i{border-color:var(--acc);color:var(--acc2)}
+.chain{display:flex;flex-wrap:wrap;gap:0;margin:14px 0;font-size:15px}
+.chain div{flex:1 1 11em;background:var(--soft);padding:12px 14px;position:relative;margin-right:14px;margin-bottom:8px}
+.chain div:after{content:"";position:absolute;right:-14px;top:50%;margin-top:-10px;border:10px solid transparent;border-left-color:var(--soft);border-right:0;width:0}
+.chain div:last-child:after{display:none}
+.chain b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.chain .now{background:var(--acc);color:#111}.chain .now b{color:#111}.chain .now:after{border-left-color:var(--acc)}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ul{padding-left:1.2em;margin:6px 0 12px}li{margin:4px 0;max-width:74ch}
+a{color:var(--acc2)}
+.src a{overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.chain div:after{display:none}.chain div{margin-right:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>奥特维锂电：靠光伏渠道做起来的储能 PACK 二线玩家</h1>
+<p class="lede">奥特维（688516）2016 年通过收购关联方进入锂电，十年后锂电/储能业务收入 5.47 亿元，约占营收 8.6%。增长主要来自光伏老客户转做储能带来的渠道，而不是技术溢价：毛利率比海外型 PACK 设备商低约 10 个百分点。2026–2027 年订单可见度高，2027 年以后要看海外建厂和大电芯换线。</p>
+<p class="meta">截至 2026-12-07。资料来自年报、招股书、问询回复、券商研报、行业机构数据和 Google Patents 单篇页面。<span class="tag f">事实</span> 有原文支持，<span class="tag i">推断</span> 由事实推出，<span class="tag">未核实</span> 只见于二手或单一来源。不构成投资建议。</p>
+<div class="fig" id="revfig" role="img" aria-label="2016 年到 2026 年上半年奥特维锂电设备收入与毛利率"><svg id="rev"></svg></div>
+<p class="cap">锂电/储能设备收入（亿元）与当年毛利率。2016–2018 年数据来自招股书，2019–2022 年来自问询回复和研报，2023–2024 年来自年报原文，2025 年和 2026H1 来自研报转述。2026H1 为半年数。</p>
+<div class="read">
+<div><b class="num">5.47 亿</b><span>2025 年收入，+19%</span></div>
+<div><b class="num">9.50 亿</b><span>2025 年新签订单，+70%</span></div>
+<div class="on"><b class="num">+80.8%</b><span>2026H1 收入增速（3.18 亿元）</span></div>
+<div><b class="num">25.7%</b><span>2026H1 毛利率，2023 年为 32.7%</span></div>
+<div><b class="num">300+ 条</b><span>储能产线累计出货</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="章节">
+<a href="#verdict">结论</a><a href="#biz">业务演进</a><a href="#fin">财务订单</a><a href="#pat">专利</a><a href="#cycle">行业周期</a><a href="#comp">竞对</a><a href="#demand">销路</a><a href="#up">上游</a><a href="#outlook">2027 情景</a><a href="#open">待解问题</a><a href="#src">来源</a>
+</nav>
+
+<section class="band" id="verdict">
+<div class="wrap">
+<h2>九条结论</h2>
+<div class="verdict">
+<div class="k"><h3>被动入场，不是串焊机延伸</h3><p>2016 年为避免同业竞争收购关联方"无锡奥特维智能装备"。底层能力（精密机构、运动控制、视觉、焊接）与光伏共用。</p></div>
+<div class="k"><h3>三段路径</h3><p>动力电池后段模组线（2016–21，收入约 1 亿元以下）→ 借光伏客户转储能 PACK（2022–25）→ 叠片与固态材料设备试水（2024–26）。</p></div>
+<div class="k"><h3>渠道驱动、低价区间</h3><p>锂电毛利率 25.7%，先惠技术智能装备分部为 35–42%。差距来自国内储能对海外动力的价格差。</p></div>
+<div><h3>专利多在子公司、以实用新型为主</h3><p>IPO 时锂电专利 156 项，只有 7 项发明；估算现在约 380–550 件，占公司专利约 20%。</p></div>
+<div><h3>专利与业务两处错位</h3><p>储能方形模组是收入主力，但公开专利少；固态和硅碳设备已到客户端，专利尚未公开。</p></div>
+<div><h3>周期在"订单高位、收入兑现"</h3><p>设备收入滞后订单约一年，收入高峰大概率在 2027 年；2026 年 6 月起电芯新建项目审批暂缓。</p></div>
+<div><h3>买家是集成商和光伏系储能</h3><p>阳光、海博、阿特斯、天合、晶科：外购电芯，自己做 PACK 和集装箱。电芯龙头多自制产线，难进入。</p></div>
+<div><h3>上游不卡脖子</h3><p>激光器、伺服、机器人、视觉多已国产。成本里变化最快的是人工：从 13.5% 升到 22.2%。</p></div>
+<div><h3>最大未知：2026 年订单</h3><p>管理层口头目标 25–30 亿元，公司没有披露锂电单项金额。现有信号指向目标下沿。<span class="tag i">推断</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="biz">
+<div class="wrap">
+<h2>业务演进：从被动入场到借渠道翻身</h2>
+<div class="two">
+<div>
+<h3>阶段 A：起步艰难（2016–2021）</h3>
+<p>只做圆柱和软包模组/PACK 线，没进入装机量最大的方形电池市场；客户是力神、比克、孚能、盟固利等二线厂，比克还出现坏账。2018 年模组 PACK 线毛利为负。2020–22 年动力电池扩产高峰中，头部订单被先导、先惠、大族、联赢拿走，奥特维只拿到 2021 年蜂巢 1.3 亿元（含税，4 条线）这样的零星订单。<span class="tag f">事实</span></p>
+<h3>阶段 B：借光伏渠道转储能（2022–2025）</h3>
+<p>阿特斯、天合、晶科等组件龙头进入储能，它们原本就是奥特维串焊机（市占率约 70%）的客户。动力设备下行期（2024 年全球锂电设备 -28.8%）储能却高增，奥特维基数小、押注储能，收入 2023 年 +165%、2024 年 +33%、2025 年 +19%。</p>
+<h3>阶段 C：向电芯段和材料段延伸（2024–2026）</h3>
+<p>2024 年首台叠片机验收、首台切叠一体机完成 FAT；2025 年底硫化物电解质粉体设备、硅碳负极流化床设备送客户试用。2026-11 公司称"从储能向动力电池渗透"。媒体所称"叠片机获头部客户批量订单"未能在券商原文中找到。<span class="tag">未核实</span></p>
+</div>
+<div>
+<h3>经营主体：无锡奥特维智能装备</h3>
+<div class="scroll"><table>
+<thead><tr><th>年份</th><th class="r">营收</th><th class="r">净利润</th><th class="r">期末净资产</th></tr></thead>
+<tbody>
+<tr><td>2016–2019H1</td><td class="r">—</td><td class="r num">年亏 0.09–0.27 亿</td><td class="r">—</td></tr>
+<tr><td>2023</td><td class="r num">4.13 亿</td><td class="r num">+0.24 亿</td><td class="r num">−1.12 亿</td></tr>
+<tr><td>2024</td><td class="r num">4.89 亿</td><td class="r num">+0.09 亿</td><td class="r num">−0.90 亿</td></tr>
+<tr><td>2025<span class="tag">未核实</span></td><td class="r num">5.87 亿</td><td class="r num">+0.72 亿</td><td class="r num">−0.18 亿</td></tr>
+<tr><td>2026H1<span class="tag">未核实</span></td><td class="r num">3.35 亿</td><td class="r num">+0.45 亿</td><td class="r num">+0.28 亿</td></tr>
+</tbody></table></div>
+<p class="meta">母公司持股 82.37%，2024 年有少数股东增资。只有 2016–2019 年能说"长期亏损"；净资产为负是早年累计亏损所致。</p>
+<h3>产品线（按工序）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>工序段</th><th>产品</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>材料</td><td>硫化物电解质粉体细化干燥、硅碳负极流化床、干法电极</td><td>客户端试用</td></tr>
+<tr><td>电芯中段</td><td>叠片机、高速切叠压一体机</td><td>2024 首台验收</td></tr>
+<tr><td>电芯装配/检测</td><td>方形电芯装配线、圆柱电芯外观分选机、分档机</td><td>官网列出；2020 获 LG 南京订单</td></tr>
+<tr><td>模组/PACK 动力</td><td>圆柱、软包、方形模组线，AGV 柔性 PACK 线</td><td>2016 年起的老产品</td></tr>
+<tr class="me"><td>模组/PACK 储能</td><td>方形储能模组 PACK 线：8–40 PPM，兼容 314–1175 Ah，单线约 13 GWh/年</td><td>主力，累计 300+ 条</td></tr>
+<tr><td>系统集成段</td><td>储能集装箱装配线</td><td>2023 研发成功，已有订单</td></tr>
+</tbody></table></div>
+<p class="meta">没有发现的产品：卷绕机、化成分容、换电站、储能系统集成。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fin">
+<div class="wrap">
+<h2>财务与订单：规模小，毛利率在下行</h2>
+<div class="two">
+<div class="scroll"><table>
+<thead><tr><th>年份</th><th class="r">锂电收入</th><th class="r">同比</th><th class="r">占营收</th><th class="r">锂电毛利率</th><th class="r">光伏毛利率</th></tr></thead>
+<tbody id="fintab"></tbody></table></div>
+<div>
+<h3>订单线索（公司从不单列锂电订单）</h3>
+<ul>
+<li>2019-06 末在手 <span class="num">0.70 亿</span>（含税）</li>
+<li>2021-11 蜂巢 <span class="num">1.3 亿</span>，首个过亿订单</li>
+<li>2022 年末模组 PACK 线在手 <span class="num">5.90 亿</span></li>
+<li>2024 年"超 5 亿"（管理层口径）</li>
+<li>2025 年 <span class="num">9.50 亿</span>，+69.64%（年报）</li>
+<li>2026 年上半年"明显放量"；口头目标 <span class="num">25–30 亿</span>，"明年"挑战 <span class="num">50–60 亿</span></li>
+</ul>
+<h3>两处口径提醒</h3>
+<ul>
+<li>"2021 年锂电收入 1.3 亿元"是错的，那是蜂巢订单含税金额；实际收入约 0.96 亿元。</li>
+<li>2024 年总营收 91.98 亿元（原值）与 92.18 亿元（2025 年报比较数）的差异，来自同一控制下收购唯因特后的追溯调整。</li>
+</ul>
+<h3>资本投入</h3>
+<p>定增募投叠片机 5,000 万元（2025-08 结项）；可转债 11.4 亿元未单列锂电；自有资金"锂电和光伏专用设备及研发中心"预算约 10.4 亿元。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pat">
+<div class="wrap">
+<h2>专利：子公司持有，实用新型为主，集中在机构与工位</h2>
+<p>没有对专利数据库做全量清点；下面是逐篇打开核对过的约 50 件代表性专利。精确件数需在 CNIPA 按申请人统计（统计脚本已备好，见仓库 <code>tools/patent_stats.py</code>）。</p>
+<div class="two">
+<div>
+<h3>锂电专利有多少</h3>
+<div class="scroll"><table>
+<thead><tr><th>时点</th><th class="r">锂电专利</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>2019-05</td><td class="r num">156 项</td><td>其中发明 7 项，占全部授权专利 39.5%</td></tr>
+<tr><td>2020-06</td><td class="r num">219 项</td><td>公司 591 项，约 37%（二手）</td></tr>
+<tr><td>2022 年末</td><td class="r num">268 项</td><td>其中储能专项 8 项</td></tr>
+<tr class="me"><td>2026 年中</td><td class="r num">380–550 件</td><td>估算，约占公司专利 17–25% <span class="tag i">推断</span></td></tr>
+</tbody></table></div>
+<p class="meta">公司整体 2026-06-30：授权知识产权 2,838 项，其中发明 399、实用新型 1,829。占比从约 40% 降到约 20%，是上市后光伏和半导体新增发明多、把锂电稀释了。</p>
+</div>
+<div>
+<h3>布局演进</h3>
+<div class="chain">
+<div><b>2016–2018</b>圆柱/软包 PACK 整线：上料、入壳、载流片、焊接、清洗</div>
+<div><b>2019–2022</b>软包堆叠与极耳：堆叠同步检测贴膜，极耳隔离防短路</div>
+<div><b>2021.12 起</b>极片叠片、切叠：裁切、纠偏、接带、热压、覆膜</div>
+<div class="now"><b>2022–2026</b>储能方形模组收入主力，公开专利少；固态未见公开</div>
+</div>
+<ul>
+<li>部分早期发明被驳回（CN106829468A、CN112038681A），靠同日实用新型保住权利。</li>
+<li>母公司的光伏焊接专利权利要求针对电池片，不能算锂电专利。</li>
+<li>X-ray 检测、卷绕机、固态、硅碳方向：有限检索中没有公开专利。<span class="tag">未核实</span></li>
+</ul>
+</div>
+</div>
+<details><summary>代表性专利清单（按工序，均逐篇核对）</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>工序</th><th>专利号</th><th>名称</th><th>申请日</th><th>解决的问题</th></tr></thead>
+<tbody id="pattab"></tbody></table></div>
+<p class="meta">排除项：CN118145120A"叠片复检套袋打包设备"的"叠片"是光伏硅片；CN122742499A"多层层压设备"是光伏组件层压机。</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="cycle">
+<div class="wrap">
+<h2>行业周期：订单已在高位，收入高峰在 2027 年</h2>
+<div class="chain">
+<div><b>需求</b>储能电芯出货 2025–26 年接近翻倍</div>
+<div><b>扩产</b>2025H2–2026H1 集中立项，规划超 800 GWh</div>
+<div class="now"><b>设备订单（现在）</b>2026H1–Q3 高位，合同负债普涨 40–110%</div>
+<div><b>设备收入</b>滞后约一年，2026H2–2027 兑现</div>
+</div>
+<div class="two">
+<div class="scroll"><table class="stack">
+<thead><tr><th>指标</th><th>数据</th></tr></thead>
+<tbody>
+<tr><td>全球锂电设备</td><td>2023 约 1870 亿 → 2024 1331 亿（−28.8%）→ 2025 约 1440 亿（估算）</td></tr>
+<tr><td>中国（不含 PACK）</td><td>2023 约 900 亿 → 2024 约 660 亿 → 2025 约 710 亿</td></tr>
+<tr><td>模组/PACK 设备</td><td>没有权威公开数据</td></tr>
+<tr><td>全球储能电芯出货</td><td>2026 年 1–9 月 747.6 GWh（+82%）；2027 年预测约 +30%（InfoLink）</td></tr>
+<tr><td>中国储能装机</td><td>2026H1 58.6 GWh（−16%），Q3 回升到 39 GWh</td></tr>
+<tr><td>海外储能订单</td><td>2026H1 298 GWh（+83%）；Q3 系统订单中海外占 93%</td></tr>
+<tr><td>电芯产能</td><td>年底建成 1.2–1.5 TWh，规划近 2 TWh，已超过需求</td></tr>
+</tbody></table></div>
+<div>
+<h3>三个政策变量</h3>
+<ul>
+<li><b>审批暂缓。</b>四川中江县政府 2026 年 6 月公文：工信部牵头产能调查，预警机制建立前暂停办理动力和储能电池项目手续。文件没有提 PACK 和系统集成。</li>
+<li><b>抢装透支。</b>出口退税 9%→6%→2027 年取消；消费税 2026-09 起 2%。8 月冲高、9 月回落。</li>
+<li><b>美欧本地化。</b>美国对中国储能电池综合税率约 55%，FEOC 门槛推动本土 PACK：美国 PACK 产能 79 GWh，电芯只有 22 GWh。</li>
+</ul>
+<p><b>对奥特维：</b>PACK 线受电芯审批冲击较小（集成商扩产、海外先建 PACK、大电芯换线三层缓冲），但电芯供给受限会间接拖慢集成商扩线。<span class="tag i">推断</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="comp">
+<div class="wrap">
+<h2>竞对：PACK 环节门槛低，奥特维处在低价区间</h2>
+<div class="two">
+<div>
+<h3>锂电设备毛利率，同口径对比</h3>
+<div class="bars" id="mbars"></div>
+<p class="meta">先惠用智能装备分部而非全公司（后者混有给宁德的结构件，毛利率约 20%）。调研初稿把奥特维与先惠全公司 23.7% 并列为"同档"，核查时已纠正。</p>
+<p>毛利率按"海外动力 &gt; 全链条 &gt; 国内储能"分层：储能系统价格三年跌近八成，压力传到设备采购价；大电芯和高节拍让每 GWh 需要的产线条数变少。出海是提升利润率的主要路径。<span class="tag i">推断</span></p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>类型</th><th>公司</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>整线平台</td><td>先导智能</td><td>2025 锂电收入 94.7 亿；储能覆盖电芯到集装箱；可打包卖电芯线加 PACK 线，最大潜在威胁</td></tr>
+<tr><td>整线平台</td><td>利元亨</td><td>在手超 50 亿；波兰储能 PACK 线出机；净利率仅 1.9%</td></tr>
+<tr><td>PACK 专业</td><td>先惠技术</td><td>智能装备 10.7 亿，在手 33 亿（海外 67%），欧洲动力为主</td></tr>
+<tr><td>PACK 专业</td><td>巨一科技</td><td>交付北美首个储能自动化工厂；综合毛利率 15%，报价激进</td></tr>
+<tr><td>PACK 专业</td><td>思客琦、嘉洛</td><td>未上市；思客琦宁德占比过半，嘉洛信息不足</td></tr>
+<tr><td>焊接切入</td><td>联赢激光</td><td>2026H1 新签 42 亿（+91%），储能 CTP 线；毛利率 20.8%</td></tr>
+<tr><td>焊接切入</td><td>大族锂电</td><td>2026H1 锂电 13.7 亿（+48%），储能高速增长</td></tr>
+<tr class="me"><td>本体</td><td>奥特维</td><td>储能 PACK 纯度最高；体量约为先惠智能装备一半、先导锂电 1/17</td></tr>
+</tbody></table></div>
+</div>
+<h3>新进入方向：材料段窗口大于电芯段</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>方向</th><th>主要对手</th><th>格局</th><th>奥特维进度</th><th>差距</th></tr></thead>
+<tbody>
+<tr><td>叠片/切叠</td><td>先导（约 30%，0.075 s/片）、格林晟（全球第二，毛利率约 17%）、利元亨、海目星</td><td>已定，毛利薄</td><td>2024 首台验收，无复购</td><td>最大</td></tr>
+<tr><td>方形装配线</td><td>先导、利元亨、海目星、联赢、誉辰</td><td>无公开份额</td><td>官网列出</td><td>远期</td></tr>
+<tr><td>干法电极、等静压</td><td>先导、利元亨、纳科诺尔、曼恩斯特、赢合</td><td>龙头已接中试线订单</td><td>有布局</td><td>明显</td></tr>
+<tr class="me"><td>硫化物电解质粉体</td><td>宏工、高能数造</td><td>无龙头</td><td>客户端试用</td><td>起点平等</td></tr>
+<tr class="me"><td>硅碳流化床 CVD</td><td>东方电热、烁科热工、负极厂自研</td><td>分散</td><td>客户端试用</td><td>窗口较大</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="demand">
+<div class="wrap">
+<h2>销路：集成商在扩产，但利润在缩、验收在拉长</h2>
+<div class="two">
+<div class="scroll"><table class="stack">
+<thead><tr><th>买家类型</th><th>代表</th><th>对奥特维</th></tr></thead>
+<tbody>
+<tr class="me"><td>集成商、PCS 厂</td><td>阳光储能、海博思创、中车株洲所</td><td>主力：外购电芯，自建 PACK</td></tr>
+<tr class="me"><td>光伏系储能</td><td>阿特斯、天合储能、晶科储能</td><td>主力，与光伏老客户重合</td></tr>
+<tr><td>向系统延伸的电芯厂</td><td>海辰储能</td><td>已是客户，海外有模组工厂</td></tr>
+<tr><td>电芯龙头</td><td>宁德、比亚迪</td><td>自制或绑定专用设备商，难进入</td></tr>
+<tr><td>海外新厂</td><td>沙特 ZOE、印度 Powertrac、土耳其、美国</td><td>增量市场</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>客户</th><th>2026 年扩产</th><th>经营状况</th></tr></thead>
+<tbody>
+<tr><td>阳光电源</td><td>前三季度发货 41 GWh（+43%）；埃及 10 GWh、欧洲 12.5 GWh</td><td>Q3 储能毛利率 34%→21%</td></tr>
+<tr><td>海博思创</td><td>营收 +45%，海外新签超 18 GWh，房山 20 亿工厂</td><td>净利 +86%，现金流 −9.3 亿</td></tr>
+<tr><td>天合储能</td><td>2026H1 出货 +188%，海外约 90%</td><td>毛利率约 21%</td></tr>
+<tr><td>晶科储能</td><td>2026 目标超 10 GWh</td><td>—</td></tr>
+<tr><td>阿特斯</td><td>在手 31 亿美元，泰国扩产</td><td>Q3 净亏 3.2 亿美元</td></tr>
+<tr><td>海辰储能</td><td>美国德州、西班牙工厂</td><td>港股 IPO 两度失效</td></tr>
+</tbody></table></div>
+</div>
+<div class="two">
+<div>
+<h3>回款与验收</h3>
+<ul>
+<li>客户一般已付五六成；验收从 6–9 个月拉长到 11–12 个月；超两年未验收全额减值（全公司口径，背景主要是光伏）。</li>
+<li>2026 年前三季度经营现金流 <span class="num">1.39 亿</span>（−75%），Q3 <span class="num">−1.58 亿</span>；存货 54.7 亿，发出商品占七成多。</li>
+<li>2026 年签的订单多数要到 2027 年确认，放量期营运资金承压。<span class="tag i">推断</span></li>
+</ul>
+</div>
+<div>
+<h3>2026 年目标能否完成</h3>
+<p>公司只说锂电订单"连续两年高速增长"，光伏与新兴业务新签比例约 8:2，新兴业务还包括半导体。锂电单项金额没有披露。25–30 亿元更可能落在下沿或以下，要等 2026 年报。<span class="tag i">推断，依据弱</span></p>
+<p><b>结构判断：</b>增长先靠国内头部集成商，其次海外本地化工厂，动力电池很小。PACK 线是一次性资本开支，扩产高峰后需求会回落。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="up">
+<div class="wrap">
+<h2>上游：通用件多已国产，人工才是变化最快的成本</h2>
+<div class="two">
+<div>
+<h3>锂电业务成本结构</h3>
+<div id="cost"></div>
+<div class="key"><span><i style="background:var(--g)"></i>直接材料</span><span><i style="background:var(--acc)"></i>直接人工</span><span><i style="background:#8a8f96"></i>制造费用</span></div>
+<p class="meta" style="margin-top:10px">按年报分产品成本表自算。2025 年营业成本 3.88 亿元。</p>
+<p>材料占比降、人工占比升：储能线和集装箱线的现场调试与海外交付，是成本里变化最快的部分。外购件涨价 5% 且不能转嫁，毛利率约降 2.4 个百分点；2026 年电气件涨价的实际冲击约 0.5–1.5 个百分点。<span class="tag i">推断</span></p>
+<p class="meta">前五大供应商匿名，合计占采购 13.8%，集中度低。视觉算法、AI 检测、运动控制、工业软件自研，硬件外购。</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>部件</th><th>主要供应商</th><th>国产化</th></tr></thead>
+<tbody>
+<tr><td>光纤激光器</td><td>创鑫 28.6%、锐科约 27%、IPG、通快</td><td>6–10 kW 超 90%，价格战利好设备商</td></tr>
+<tr><td>伺服</td><td>汇川约 30%、禾川、雷赛、安川、松下</td><td>本土约 60%</td></tr>
+<tr><td>PLC 主控</td><td>西门子、三菱、汇川、信捷</td><td>中大型本土仅约 19%，最慢</td></tr>
+<tr><td>工业机器人</td><td>发那科、ABB、库卡、埃斯顿、埃夫特</td><td>本土装机 55%</td></tr>
+<tr><td>机器视觉</td><td>基恩士、康耐视、海康机器人、奥普特</td><td>本土约 63%</td></tr>
+<tr><td>导轨/丝杠</td><td>上银、银泰、THK、NSK</td><td>偏低，成本占比小</td></tr>
+<tr><td>超声焊、X-ray</td><td>骄成、必能信；日联、正业</td><td>有国产龙头，主要用于电芯段</td></tr>
+<tr><td>测试仪器</td><td>星云股份、日置</td><td>—</td></tr>
+</tbody></table></div>
+</div>
+<p><b>别混淆：</b>宁德、海辰、亿纬、比亚迪、中创新航等储能电芯厂，是奥特维<b>客户的</b>上游，不是奥特维的供应商。它们的供需松紧决定集成商的扩线节奏。</p>
+</div>
+</section>
+
+<section class="band" id="outlook">
+<div class="wrap">
+<h2>2027 情景：取决于 2026 年订单和验收周期</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>情景</th><th>条件</th><th class="r">2027 锂电收入</th><th class="r">毛利率</th></tr></thead>
+<tbody>
+<tr><td>乐观</td><td>2026 新签 ≥25 亿，验收 12 个月内，海外占比明显提升</td><td class="r num">18–25 亿</td><td class="r num">24–27%</td></tr>
+<tr class="me"><td>基准</td><td>2026 新签 15–25 亿</td><td class="r num">10–18 亿</td><td class="r num">20–25%</td></tr>
+<tr><td>悲观</td><td>需求放缓、客户自制或压价，新签 &lt;15 亿</td><td class="r num">&lt;10 亿</td><td class="r num">&lt;20%</td></tr>
+</tbody></table></div>
+<p class="meta">按订单约滞后一年确认推算，不是公司或券商指引。券商只给公司整体预测：2026–2028 年归母净利约 6.0–6.6 / 7.1–7.9 / 8.0–9.3 亿元。</p>
+<h3>跟踪清单</h3>
+<ul>
+<li>2026 年报：锂电新签金额；智能装备子公司营收、净利、净资产。</li>
+<li>先惠技术 2026 年报：智能装备分部毛利率是否继续下行，检验 PACK 设备价格战。</li>
+<li>阳光、海博、天合海外工厂的设备招标与开工。</li>
+<li>工信部产能预警机制正式文件，是否延伸到 PACK 和系统集成。</li>
+<li>粉体与流化床设备首个亿元级批量订单公告；叠片机第二家客户复购。</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>仍未解决的问题</h2>
+<div class="two">
+<ul>
+<li>锂电专利精确件数、发明占比、有效状态：需在 CNIPA 按申请人导出后统计。</li>
+<li>储能工位（CCS 母排、捆扎、入箱、EOL）是否真的没有专利布局。</li>
+<li>固态、硅碳设备是否已申请但未公开（发明约 18 个月后公开）。</li>
+<li>智能装备子公司 2025–2026 年单体数据原文。</li>
+</ul>
+<ul>
+<li>储能 PACK 线每 GWh 设备价值量与单线报价；市场份额与 CR5。</li>
+<li>阳光、海博等客户的 PACK 线是否多家供应。</li>
+<li>PACK 线核心部件的实际品牌，前五大供应商名称。</li>
+<li>2026 年上半年锂电毛利率低于 2025 年全年的原因。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band src" id="src">
+<div class="wrap">
+<h2>主要来源</h2>
+<details><summary>公司公告与招股材料</summary><ul>
+<li>招股说明书申报稿 <a href="https://pdf.dfcfw.com/pdf/H2_AN201906271336641610_1.PDF">pdf.dfcfw.com/…H2_AN201906271336641610</a></li>
+<li>2023 年报 <a href="https://pdf.dfcfw.com/pdf/H2_AN202403251628076624_1.pdf">pdf.dfcfw.com/…H2_AN202403251628076624</a></li>
+<li>2024 年报 <a href="https://pdf.dfcfw.com/pdf/H2_AN202504211660050671_1.pdf">pdf.dfcfw.com/…H2_AN202504211660050671</a></li>
+<li>2025 年报 <a href="https://static.cninfo.com.cn/finalpage/2026-04-23/1225145661.PDF">static.cninfo.com.cn/…1225145661</a>；摘要 <a href="https://epaper.cs.com.cn/zgzqb/images/2026-04/23/B138/zqB13823.pdf">中证报 2026-04-23</a></li>
+<li>2026 年半年报 <a href="https://cn.wxautowell.com/static/upload/file/20260825/1787633781860873.pdf">cn.wxautowell.com/…1787633781860873</a></li>
+<li>可转债问询回复 <a href="https://static.sse.com.cn/stock/disclosure/announcement/c/202305/688516_20230512_OEK7.pdf">static.sse.com.cn/…688516_20230512_OEK7</a>；法律意见书 <a href="https://static.cninfo.com.cn/finalpage/2023-05-05/1216746593.PDF">static.cninfo.com.cn/…1216746593</a></li>
+<li>投资者关系记录 <a href="https://pdf.dfcfw.com/pdf/H22_AN202604291821736514_1.pdf">2026-04</a>、<a href="https://pdf.dfcfw.com/pdf/H2_AN202611131831691312_1.pdf">2026-11</a>；股东大会报道 <a href="https://finance.eastmoney.com/a/202605183740090944.html">东方财富 2026-05-18</a></li>
+</ul></details>
+<details><summary>券商研报</summary><ul>
+<li>民生深度 <a href="https://pdf.dfcfw.com/pdf/H3_AP202207181576266239_1.pdf">H3_AP202207181576266239</a>；东吴（蜂巢订单）<a href="https://pdf.dfcfw.com/pdf/H3_AP202112011532188837_1.pdf">H3_AP202112011532188837</a>；国信（GGII 格局）<a href="https://pdf.dfcfw.com/pdf/H3_AP202312151614271877_1.pdf">H3_AP202312151614271877</a></li>
+<li>东吴中报点评 <a href="https://data.eastmoney.com/report/info/AP202608261828436339.html">AP202608261828436339</a>；国金年报点评 <a href="https://data.eastmoney.com/report/info/AP202604231821482945.html">AP202604231821482945</a></li>
+<li>先导 <a href="https://pdf.dfcfw.com/pdf/H3_AP202609011828875287_1.pdf">2026H1</a>、<a href="https://pdf.dfcfw.com/pdf/H3_AP202610301831230944_1.pdf">2026Q3</a>；先惠 <a href="https://pdf.dfcfw.com/pdf/H3_AP202609081829114075_1.pdf">2026H1</a>、<a href="https://pdf.dfcfw.com/pdf/H3_AP202611021831299036_1.pdf">2026Q3</a>；联赢 <a href="https://pdf.dfcfw.com/pdf/H3_AP202611031831382731_1.pdf">2026Q3</a>；利元亨 <a href="https://pdf.dfcfw.com/pdf/H3_AP202611021831318895_1.pdf">2026Q3</a></li>
+</ul></details>
+<details><summary>行业与客户</summary><ul>
+<li>锂电设备市场 <a href="https://www.qianzhan.com/analyst/detail/220/260509-c8f3a250.html">前瞻 1</a>、<a href="https://www.qianzhan.com/analyst/detail/220/260413-116cbeeb.html">前瞻 2</a>；储能电芯出货 <a href="https://taiyangnews.info/technology/global-energy-storage-cell-shipments-grow-82-yoy">InfoLink 转引</a></li>
+<li>审批暂缓 <a href="https://m.huxiu.com/article/4889630.html">虎嗅/界面</a>、<a href="https://finance.eastmoney.com/a/202609063866077727.html">东方财富</a>；CNESA <a href="https://finance.eastmoney.com/a/202608283858175512.html">东方财富</a></li>
+<li>阳光电源 <a href="https://stock.10jqka.com.cn/20261107/c681577313.shtml">同花顺</a>；海博思创 <a href="https://data.eastmoney.com/report/info/AP202610301831238128.html">研报</a>；阿特斯 <a href="https://taiyangnews.info/business/canadian-solar-q3-2026-financial-results">TaiyangNews</a>；天合储能 <a href="https://stock.10jqka.com.cn/20261103/c681394364.shtml">同花顺</a></li>
+<li>印度 Powertrac <a href="https://www.ess-news.com/2026/09/09/indias-powertrac-orders-10-gwh-bess-production-line-from-sunka-lead/">ESS News</a>；沙特 ZOE <a href="https://www.pv-magazine.com/2026/05/26/saudi-arabia-gets-first-bess-manufacturing-facility/">pv magazine</a>；格林晟 <a href="https://cj.sina.com.cn/articles/view/5835524730/15bd30a7a001025wpc">新浪</a></li>
+<li>IFR 机器人 <a href="https://ifr.org/downloads/press_docs/CN-2026-SEP-24-IFR_Press_Release_WR-CHINA.pdf">IFR</a>；储能电芯排名 <a href="https://www.ess-news.com/2026/02/09/infolink-2025-energy-storage-cell-shipments-jump-95-to-612-gwh-as-market-flips-from-glut-to-tightness/">ESS News</a></li>
+<li>专利：各专利号均为 patents.google.com/patent/&lt;公开号&gt;/zh 单篇页面</li>
+</ul></details>
+<footer><p>两份底稿（业务与专利、行业分析）及各维度核查记录保存在代码仓库 li_battery_equip。数字以原文为准；券商转述的财报数字按二手处理。</p></footer>
+</div>
+</section>
+
+<script>
+{
+const fin=[["2016",.07,"—","1.6%",49.5,null],["2017",.43,"—","7.6%",35.1,null],["2018",.31,"—","5.4%",-7.2,null],["2019",.52,"+64%","约 6.9%",22.1,null],["2020",.34,"−34%","3.0%",27.1,null],["2021",.96,"+181%","4.7%",24.2,null],["2022",1.31,"+36%","3.7%",25.9,38.7],["2023",3.47,"+165%","5.5%",32.7,36.5],["2024",4.60,"+33%","5.0%",29.7,32.2],["2025",5.47,"+19%","8.6%",29.2,29.1],["2026H1",3.18,"+81%","11.7%",25.7,34.6]];
+document.getElementById('fintab').innerHTML=fin.map(r=>`<tr${r[0]==='2026H1'?' class="me"':''}><td>${r[0]}</td><td class="r num">${r[1].toFixed(2)} 亿</td><td class="r num">${r[2]}</td><td class="r num">${r[3]}</td><td class="r num">${r[4]}%</td><td class="r num">${r[5]==null?'—':r[5]+'%'}</td></tr>`).join('');
+
+const s=document.getElementById('rev');
+const phases=[[0,5,"A 动力后段，被动入场"],[6,9,"B 借光伏渠道转储能"],[8,10,"C 叠片与固态试水"]];
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const L=narrow?30:44,R=16,T=54,B=narrow?58:64;
+ const n=fin.length,cw=(W-L-R)/n,max=6;
+ const y=v=>T+(H-T-B)*(1-v/max);
+ let o='';
+ phases.forEach((p,i)=>{const x0=L+p[0]*cw,x1=L+(p[1]+1)*cw,yy=i===2?30:12;
+  o+=`<rect x="${x0+2}" y="${yy}" width="${x1-x0-4}" height="16" fill="${i===2?'var(--acc)':'var(--soft)'}" opacity="${i===2?.85:1}"/>`;
+  o+=`<text x="${x0+8}" y="${yy+12.5}" style="font-size:12px;stroke:none;fill:${i===2?'#111':'var(--ink)'}">${narrow?p[2].split(' ')[0]:p[2]}</text>`;});
+ [0,2,4,6].forEach(v=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/>`;o+=`<text x="${L-6}" y="${y(v)+4}" text-anchor="end" style="fill:var(--mute)">${v}</text>`;});
+ fin.forEach((r,i)=>{const bw=Math.min(cw*.62,46),x=L+i*cw+(cw-bw)/2,top=y(r[1]),half=r[0]==='2026H1';
+  o+=`<rect x="${x}" y="${top}" width="${bw}" height="${y(0)-top}" fill="${half?'var(--acc)':(i>=7?'var(--ink)':'var(--g)')}"/>`;
+  if(!narrow||i%2===0||i>=7)o+=`<text x="${x+bw/2}" y="${top-6}" text-anchor="middle" style="font-weight:600">${r[1]>=1?r[1].toFixed(2):r[1].toFixed(2)}</text>`;
+  const lab=narrow?(half?'26H1':"'"+r[0].slice(2)):r[0];
+  o+=`<text x="${x+bw/2}" y="${H-B+18}" text-anchor="middle">${lab}</text>`;
+  const m=r[4];o+=`<text x="${x+bw/2}" y="${H-B+38}" text-anchor="middle" style="fill:${m<0?'var(--acc2)':'var(--mute)'};font-size:12px">${(narrow&&i%2&&!half)?'':m+'%'}</text>`;});
+ o+=`<text x="${L}" y="${H-6}" style="fill:var(--mute);font-size:12px">${narrow?'上：收入（亿元） 下：毛利率':'上排：收入（亿元）　下排：毛利率　橙色为 2026 年上半年'}</text>`;
+ s.innerHTML=o;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const mg=[["先惠·智能装备 2025",41.8,0],["先惠·智能装备 2026H1",35.0,0],["先导·锂电 2025",34.7,0],["奥特维·锂电 2025",29.2,1],["奥特维·锂电 2026H1",25.7,1],["联赢·动力及储能 2025",20.8,0],["巨一·全公司 2025",15.0,0]];
+document.getElementById('mbars').innerHTML=mg.map(m=>`<div class="bar${m[2]?' me':''}"><span>${m[0]}</span><i style="width:${m[1]/45*100}%"></i><em>${m[1].toFixed(1)}%</em></div>`).join('');
+
+const cost=[["2023",76.9,13.5,9.6],["2024",74.1,17.9,8.0],["2025",67.7,22.2,10.1]];
+document.getElementById('cost').innerHTML=cost.map(c=>`<div class="stk"><b class="num">${c[0]}</b><div><span style="width:${c[1]}%;background:var(--g)">${c[1]}%</span><span style="width:${c[2]}%;background:var(--acc);color:#111">${c[2]}%</span><span style="width:${c[3]}%;background:#8a8f96">${c[3]}%</span></div></div>`).join('');
+
+const pat=[
+["PACK 整线","CN105810992B","电池 pack 包装生产线","2016-05","上料、入壳、载流片、机器人加多焊机串成连续产线"],
+["PACK 整线","CN106784975B","圆柱电池包装生产线","2017-01","多台入壳单元，解决入壳拖累节拍"],
+["PACK 整线","CN106684429B","电池模块自动打标清洗机构","2017-01","焊前等离子干式清洗，防虚焊"],
+["PACK 整线","CN108146677B","电芯上料装置及电池包封装设备","2018-01","自动拔取一排电芯并规整"],
+["软包模组","CN106825959B","电池极耳焊接设备","2017-03","三轴平台加激光焊头，把极耳焊到汇流排"],
+["软包模组","CN107293803B","物料（电芯）堆叠生产线","2017-08","软包电芯包自动堆叠成模组"],
+["软包模组","CN108336394B","组装电芯和壳体的设备及方法","2018-03","弹簧片引导极耳穿孔，防正负极相碰"],
+["软包模组","CN109823852B","电池单元堆叠装置","2019-01","堆叠时同步检测电压内阻"],
+["软包模组","CN109802184B","电芯堆叠装置及方法","2019-02","扣合式竖立堆叠防倾倒"],
+["软包模组","CN110010952B","电芯堆叠设备","2019-04","堆叠时同步贴隔膜（成模组，非极片叠片）"],
+["软包模组","CN110690309B","汇流排安装设备、极耳处理系统","2019-09","梳子板分极耳插入汇流排槽孔"],
+["软包模组","CN111331187B","电芯极耳裁切装置及方法","2020-03","链条循环治具加机械刀切"],
+["软包模组","CN115663264B","电芯模组旋转堆叠机构","2022-11","极耳二次折成匚形后堆叠，损伤小"],
+["储能模组","CN219746644U","电池模组激光焊接设备","2023-04","压紧件间距可调，兼容多种模组"],
+["储能模组","CN224732779U","电芯模组拼装设备","2025-09","挤压把两列电芯组拼成单列"],
+["极片叠片","CN218849572U","叠片机","2022-07","一次叠一组极片，替代单片叠"],
+["极片叠片","CN218098835U","极片检测装置及系统","2022-07","检测极片两向毛刺"],
+["极片叠片","CN219341159U","极片驱动装置及切叠一体机","2022-12","实时调上辊压力，防极片跑偏"],
+["极片叠片","CN223514018U","摆动式覆膜机构及叠片机","2024-08","摆臂铺隔膜，减小张力波动"],
+["极片叠片","CN224725224U","激光裁切装置","2025-09","激光模切收集碎屑、护镜头"],
+["极片叠片","CN121260944A","锂电池叠片装置（发明，审中）","2025-10","n 个叠片机构配 2n 条输送带，补料不停机"],
+["极片叠片","CN122426577A","极片搬运机构及叠片装置（发明，审中）","2026-04","升降与平移驱动解耦以提速"],
+["检测","CN219745554U","电芯检测装置","2023-02","升降输送定位，防 OCV 误判"],
+["检测","CN224731298U","电芯测厚机构","2025-09","兼容一个大电芯或两个小电芯"],
+["卷绕","CN115275530A","锂电池电芯、生产设备及方法","2022-08","多极耳卷绕电芯结构，唯一的卷绕相关申请"]];
+document.getElementById('pattab').innerHTML=pat.map(p=>`<tr><td>${p[0]}</td><td class="num"><a href="https://patents.google.com/patent/${p[1]}/zh">${p[1]}</a></td><td>${p[2]}</td><td class="num">${p[3]}</td><td>${p[4]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
